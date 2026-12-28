@@ -1,6 +1,6 @@
 // 《圣教序·每日一字》离线缓存：首次打开后断网也能用
 // 改动页面内容后把 CACHE 的版本号 +1，旧缓存才会被换掉。
-const CACHE = 'stjx-v2';
+const CACHE = 'stjx-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
