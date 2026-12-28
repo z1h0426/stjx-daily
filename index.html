@@ -20,6 +20,7 @@
          display: flex; flex-direction: column; align-items: center; gap: 6px; }
   h1 { margin: 0; font-size: 16px; font-weight: 600; text-align: center; letter-spacing: .1em; }
   h1 em { font-style: normal; color: #8a6f4f; font-size: 12px; margin-left: 6px; letter-spacing: 0; }
+  #hint.retry { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; pointer-events: auto; }
   .line { width: var(--w); margin: 0; font-size: 14px; line-height: 18px; height: 18px; text-align: center;
           color: #6b5741; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .box { position: relative; width: var(--w); aspect-ratio: 1/1; flex: none;
@@ -227,6 +228,7 @@ async function show(i) {
   const mine = ++token;
   $('#title').innerHTML = `圣教序<em>${item.character} · 正文第 ${item.index}/781${pos === current ? ' · 今日' : ''}</em>`;
   $('#originLabel').textContent = item.verification==='spot-checked'?'原帖字迹 · 抽查位置':item.verification==='damaged'?'原帖局部 · 严重漫漶':'原帖字迹 · 自动裁切待核';
+  $('#hint').classList.remove('retry');
   const a = notes[item.index], c = copy[item.index];
   $('#hint').textContent = c ? c.hint : (a ? clause(a.technique.replace(/^练习建议（?[^）]*）?：/, '')) : '');
   $('#judge').textContent = c ? c.judge : (a ? clause(a.structure) : '');
@@ -242,7 +244,8 @@ async function show(i) {
     sourceInk=ink;traceGuide=ink;paintDraw();
   } catch (e) {
     if (mine !== token) return;
-    $('#hint').textContent = '字迹载入失败';
+    $('#hint').textContent = '字迹没载入 · 点这里重试';
+    $('#hint').classList.add('retry');
     if (traceGuide) paintDraw();
   }
 }
@@ -300,6 +303,7 @@ function init() {
   box.addEventListener('pointercancel', end);
   box.addEventListener('pointerleave', end);
 
+  $('#hint').onclick = () => { if ($('#hint').classList.contains('retry')) { $('#hint').classList.remove('retry'); show(pos); } };
   $('#prev').onclick = () => show(pos - 1);
   $('#next').onclick = () => show(pos + 1);
   $('#rewrite').onclick = () => { strokes = []; rememberStrokes(curIndex); show(pos); };
